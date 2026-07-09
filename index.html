@@ -1,0 +1,1812 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --pink: #E4007C;
+    --pink-deep: #A8005D;
+    --pink-2: #C4006E;
+    --pink-light: #FDE7F1;
+    --gold: #C9A227;
+    --gold-light: #FBF3D9;
+    --ink: #241019;
+    --text: #241019;
+    --text-muted: #8C7480;
+    --bg: #FBF6F8;
+    --surface: #FFFFFF;
+    --border: #F0DCE6;
+    --red: #C24D3E;
+    --amber: #C9822A;
+    --blue: #2E7BAE;
+    --teal: #1F9D74;
+    --purple: #7A6BAE;
+  }
+
+  * { box-sizing: border-box; }
+
+  #radar-root {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100%;
+    padding: 0 0 56px;
+    position: relative;
+  }
+
+  /* ---------- HERO ---------- */
+  .rd-hero {
+    background: linear-gradient(135deg, var(--pink) 0%, var(--pink-2) 55%, var(--pink-deep) 100%);
+    padding: 34px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rd-hero::before {
+    content: '';
+    position: absolute;
+    top: -70px; right: -70px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .rd-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.16);
+    color: #FFE3F1;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .rd-hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 27px;
+    color: #FFFFFF;
+    margin: 0 0 6px 0;
+    letter-spacing: -0.2px;
+  }
+
+  .rd-hero p {
+    color: #FCE0EE;
+    font-size: 14px;
+    margin: 0;
+    max-width: 540px;
+    line-height: 1.5;
+  }
+
+  .rd-pulse-wrap { margin-top: 18px; height: 30px; position: relative; }
+  .rd-pulse-wrap svg { width: 100%; height: 100%; overflow: visible; }
+
+  .rd-pulse-path {
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 340;
+    stroke-dashoffset: 340;
+    animation: rd-draw 3.2s ease-in-out infinite;
+  }
+
+  @keyframes rd-draw {
+    0% { stroke-dashoffset: 340; }
+    45% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -340; }
+  }
+
+  /* ---------- TABS ---------- */
+  .rd-tabs {
+    display: flex;
+    gap: 6px;
+    margin: -22px 24px 24px;
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px;
+    width: fit-content;
+    box-shadow: 0 10px 24px rgba(164, 0, 88, 0.10);
+    flex-wrap: wrap;
+  }
+
+  .rd-tab-btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .rd-tab-btn.active { background: var(--pink); color: #FFFFFF; }
+
+  .rd-panel { display: none; }
+  .rd-panel.active { display: block; }
+
+  /* ---------- INPUT CARD ---------- */
+  .rd-input-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 0 24px 30px;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+  }
+
+  .rd-input-label {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    color: var(--pink-deep);
+    margin: 0 0 10px 0;
+  }
+
+  .rd-input-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .rd-input-header .rd-input-label { margin: 0; }
+
+  .rd-minimize-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .rd-minimize-btn:hover { background: var(--pink); color: #fff; }
+
+  .rd-input-body { margin-top: 10px; }
+
+  .rd-input-card.collapsed .rd-input-body { display: none; }
+  .rd-input-card.collapsed .rd-input-header { margin-bottom: 0; }
+
+  .rd-search-bar {
+    position: relative;
+    margin: 0 24px 20px;
+  }
+  .rd-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+  .rd-search-bar input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 11px 16px 11px 40px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--text);
+    outline: none;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+  }
+  .rd-search-bar input:focus { border-color: var(--pink); }
+  .rd-search-bar input::placeholder { color: var(--text-muted); }
+
+  .rd-input-card textarea {
+    width: 100%;
+    min-height: 64px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 12px 14px;
+    resize: vertical;
+    outline: none;
+  }
+
+  .rd-input-card textarea::placeholder { color: var(--text-muted); }
+  .rd-input-card textarea:focus { border-color: var(--pink); }
+
+  .rd-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  @media (max-width: 640px) {
+    .rd-form-grid { grid-template-columns: 1fr; }
+  }
+  .rd-form-full { grid-column: 1 / -1; }
+  .rd-form-field { display: flex; flex-direction: column; gap: 5px; }
+  .rd-form-field label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .rd-form-field input[type="text"],
+  .rd-form-field input[type="date"],
+  .rd-form-field select,
+  .rd-form-field textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    outline: none;
+  }
+  .rd-form-field textarea { min-height: 46px; resize: vertical; }
+  .rd-form-field input:focus,
+  .rd-form-field select:focus,
+  .rd-form-field textarea:focus { border-color: var(--pink); }
+
+  .rd-input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .rd-hint { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  .rd-btn {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 13.5px;
+    background: var(--pink);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+  }
+
+  .rd-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .rd-btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  .rd-btn.secondary {
+    background: var(--surface);
+    color: var(--pink-deep);
+    border: 1px solid var(--pink-light);
+  }
+
+  .rd-btn.small {
+    padding: 7px 14px;
+    font-size: 12.5px;
+  }
+
+  /* ---------- COLUMNS (Quadro) ---------- */
+  .rd-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; padding: 0 24px; }
+  @media (max-width: 780px) { .rd-columns { grid-template-columns: 1fr; } }
+
+  .rd-col-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+
+  .rd-col-tag {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 10.5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .rd-col-tag.projeto { background: var(--pink-light); color: var(--pink-deep); }
+  .rd-col-tag.atividade { background: var(--gold-light); color: #8A6D14; }
+
+  .rd-col-header h2 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 600; margin: 0; color: var(--text); }
+  .rd-col-count { font-size: 12px; color: var(--text-muted); margin-left: auto; font-weight: 500; }
+
+  /* ---------- CARDS (Quadro) ---------- */
+  .rd-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 0 0 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+    transition: box-shadow 0.15s ease;
+  }
+
+  .rd-card:hover { box-shadow: 0 8px 22px rgba(36, 16, 25, 0.09); }
+  .rd-card-bar { height: 5px; background: var(--pink); }
+  .rd-card.atividade .rd-card-bar { background: var(--gold); }
+  .rd-card-body { padding: 14px 16px 0; }
+
+  .rd-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+
+  input.rd-card-title-input {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+    border: none;
+    background: transparent;
+    padding: 2px 0 4px;
+    margin: 0;
+    width: 100%;
+    outline: none;
+    border-bottom: 1px dashed transparent;
+  }
+  input.rd-card-title-input:focus { border-bottom-color: var(--pink-light); }
+
+  textarea.rd-card-desc-input {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border: none;
+    background: transparent;
+    padding: 2px 0;
+    margin: 0 0 8px 0;
+    width: 100%;
+    resize: vertical;
+    min-height: 38px;
+    outline: none;
+    border-bottom: 1px dashed transparent;
+  }
+  textarea.rd-card-desc-input:focus { border-bottom-color: var(--pink-light); }
+
+  .rd-obs-toggle {
+    background: none;
+    border: none;
+    color: var(--pink-deep);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0 0 10px;
+  }
+  .rd-obs-toggle:hover { text-decoration: underline; }
+
+  .rd-obs-wrap { margin: 0 0 10px; }
+  .rd-obs-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 4px;
+  }
+  textarea.rd-obs-input {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.5;
+    border: 1px dashed var(--border);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin: 0;
+    width: 100%;
+    resize: vertical;
+    min-height: 34px;
+    outline: none;
+  }
+  textarea.rd-obs-input:focus { border-color: var(--gold); }
+
+  .rd-pill-row { display: flex; gap: 10px; flex-wrap: wrap; padding: 0 16px; }
+
+  .rd-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 10px;
+    flex: 1;
+    min-width: 108px;
+  }
+
+  .rd-pill-label { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: var(--text-muted); }
+
+  input.rd-owner-input, select.rd-status-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+    border: none;
+    background: transparent;
+    padding: 0;
+    outline: none;
+    width: 100%;
+  }
+  select.rd-status-select { cursor: pointer; }
+
+  .rd-pill.status[data-status="em_andamento"] .rd-status-select { color: var(--blue); }
+  .rd-pill.status[data-status="atrasado"] .rd-status-select { color: var(--amber); }
+  .rd-pill.status[data-status="bloqueado"] .rd-status-select { color: var(--red); }
+  .rd-pill.status[data-status="concluido"] .rd-status-select { color: var(--teal); }
+  .rd-pill.status[data-status="recorrente"] .rd-status-select { color: var(--purple); }
+
+  select.rd-priority-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    width: 100%;
+  }
+  .rd-pill.priority[data-priority="alta"] { border-color: #F0C7C0; }
+  .rd-pill.priority[data-priority="alta"] .rd-priority-select { color: var(--red); }
+  .rd-pill.priority[data-priority="media"] .rd-priority-select { color: var(--amber); }
+  .rd-pill.priority[data-priority="baixa"] .rd-priority-select { color: var(--blue); }
+
+  .rd-date-row { margin-top: 8px; }
+  input.rd-date-input {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    border: none;
+    background: transparent;
+    padding: 0;
+    outline: none;
+    width: 100%;
+    color-scheme: light;
+  }
+
+  .rd-del { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 4px; flex-shrink: 0; }
+  .rd-del:hover { color: var(--red); }
+
+  .rd-empty { color: var(--text-muted); font-size: 13px; font-style: italic; padding: 8px 2px; }
+
+  /* ---------- CHARTS ---------- */
+  .rd-charts-grid { display: grid; grid-template-columns: 200px 1fr; gap: 26px; padding: 0 24px; align-items: start; }
+  @media (max-width: 780px) { .rd-charts-grid { grid-template-columns: 1fr; } }
+
+  .rd-chart-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+    margin-bottom: 20px;
+  }
+
+  .rd-chart-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 14px; margin: 0 0 14px 0; }
+  .rd-donut-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .rd-donut { width: 150px; height: 150px; border-radius: 50%; position: relative; }
+  .rd-donut::after { content: ''; position: absolute; top: 22px; left: 22px; right: 22px; bottom: 22px; background: var(--surface); border-radius: 50%; display: flex; }
+  .rd-donut-total { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; }
+  .rd-donut-total .num { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 22px; color: var(--text); }
+  .rd-donut-total .lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+  .rd-legend { display: flex; flex-direction: column; gap: 7px; width: 100%; }
+  .rd-legend-item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+  .rd-legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .rd-legend-item b { color: var(--text); font-weight: 600; margin-left: auto; }
+  .rd-bar-group { margin-bottom: 16px; }
+  .rd-bar-group:last-child { margin-bottom: 0; }
+  .rd-bar-label { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; }
+  .rd-bar-label .name { font-weight: 600; color: var(--text); }
+  .rd-bar-label .count { color: var(--text-muted); }
+  .rd-bar-track { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; }
+  .rd-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+  .rd-bar-section-title { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px; color: var(--pink-deep); margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 0.4px; }
+
+  .rd-prazo-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .rd-prazo-row:last-child { border-bottom: none; }
+  .rd-prazo-tipo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .rd-prazo-title { font-weight: 600; font-size: 13px; flex: 1 1 200px; min-width: 160px; }
+  .rd-prazo-dates { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+  .rd-prazo-badge {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 10.5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* ---------- EXPORT ---------- */
+  .rd-export-wrap { padding: 0 24px; }
+  .rd-export-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+  }
+  .rd-export-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
+  .rd-export-header p { margin: 0; font-size: 13px; color: var(--text-muted); max-width: 420px; }
+  textarea#rd-export-text {
+    width: 100%;
+    min-height: 420px;
+    font-family: 'IBM Plex Mono', 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    resize: vertical;
+    outline: none;
+  }
+  .rd-copy-feedback { font-size: 12px; color: var(--teal); font-weight: 600; margin-left: 8px; }
+
+  /* ---------- TEAM ---------- */
+  .rd-team-wrap { padding: 0 24px; }
+  .rd-team-add-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .rd-team-add-bar input {
+    flex: 1;
+    min-width: 160px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 9px 12px;
+    outline: none;
+  }
+  .rd-team-add-bar input:focus { border-color: var(--pink); }
+
+  .rd-team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+  }
+
+  .rd-team-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 14px rgba(36, 16, 25, 0.05);
+  }
+
+  .rd-team-col-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .rd-team-avatar {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #FFFFFF;
+    flex-shrink: 0;
+  }
+
+  input.rd-team-name-input {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text);
+    border: none;
+    background: transparent;
+    padding: 2px 0;
+    width: 100%;
+    outline: none;
+    border-bottom: 1px dashed transparent;
+  }
+  input.rd-team-name-input:focus { border-bottom-color: var(--pink-light); }
+
+  .rd-team-count {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 2px 8px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .rd-team-demand {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+    margin-bottom: 8px;
+  }
+
+  input.rd-team-demand-title {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 12.5px;
+    color: var(--text);
+    border: none;
+    background: transparent;
+    padding: 0 0 4px;
+    width: 100%;
+    outline: none;
+  }
+
+  .rd-team-demand-footer { display: flex; align-items: center; gap: 6px; }
+
+  select.rd-team-status-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+    flex: 1;
+  }
+
+  .rd-team-demand[data-status="em_andamento"] select { color: var(--blue); }
+  .rd-team-demand[data-status="atrasado"] select { color: var(--amber); }
+  .rd-team-demand[data-status="bloqueado"] select { color: var(--red); }
+  .rd-team-demand[data-status="concluido"] select { color: var(--teal); }
+  .rd-team-demand[data-status="recorrente"] select { color: var(--purple); }
+
+  .rd-team-add-demand {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .rd-team-add-demand input {
+    flex: 1;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    border: 1px dashed var(--border);
+    background: var(--bg);
+    border-radius: 8px;
+    padding: 7px 10px;
+    outline: none;
+  }
+  .rd-team-add-demand input:focus { border-color: var(--pink); }
+  .rd-team-add-demand button {
+    background: var(--pink-light);
+    color: var(--pink-deep);
+    border: none;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .rd-team-add-demand button:hover { background: var(--pink); color: #fff; }
+
+  .rd-team-del-col {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 4px;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+  .rd-team-del-col:hover { color: var(--red); }
+
+  .rd-team-del-demand {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .rd-team-del-demand:hover { color: var(--red); }
+</style>
+
+<div id="radar-root">
+  <div class="rd-hero">
+    <span class="rd-eyebrow">Sustentação Financeira · Afya Educação Médica</span>
+    <h1>Radar de Demandas</h1>
+    <p>Fale o status ou cole uma atualização — eu classifico e organizo como projeto ou atividade do dia a dia.</p>
+    <div class="rd-pulse-wrap">
+      <svg viewBox="0 0 500 30" preserveAspectRatio="none">
+        <path class="rd-pulse-path" d="M0,15 L120,15 L140,2 L160,27 L180,15 L210,15 L225,8 L240,22 L255,15 L500,15"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="rd-tabs">
+    <button class="rd-tab-btn active" data-tab="quadro">Quadro</button>
+    <button class="rd-tab-btn" data-tab="time">Time</button>
+    <button class="rd-tab-btn" data-tab="graficos">Gráficos</button>
+    <button class="rd-tab-btn" data-tab="exportar">Exportar</button>
+  </div>
+
+  <div class="rd-panel active" id="rd-panel-quadro">
+    <div class="rd-input-card" id="rd-input-card">
+      <div class="rd-input-header">
+        <p class="rd-input-label">Adicionar demanda</p>
+        <button class="rd-minimize-btn" id="rd-minimize-btn" title="Minimizar">−</button>
+      </div>
+      <div class="rd-input-body" id="rd-input-body">
+      <div class="rd-form-grid">
+        <div class="rd-form-field rd-form-full">
+          <label for="rd-f-titulo">Título</label>
+          <input type="text" id="rd-f-titulo" placeholder="Ex: Novas regras">
+        </div>
+        <div class="rd-form-field rd-form-full">
+          <label for="rd-f-objetivo">Objetivo</label>
+          <textarea id="rd-f-objetivo" placeholder="Ex: Deixar a rotina mais ágil"></textarea>
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-responsavel">Responsável</label>
+          <input type="text" id="rd-f-responsavel" placeholder="Ex: Diego">
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-tipo">Tipo</label>
+          <select id="rd-f-tipo">
+            <option value="projeto">Projeto</option>
+            <option value="atividade">Atividade</option>
+          </select>
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-status">Status</label>
+          <select id="rd-f-status">
+            <option value="em_andamento">Em andamento</option>
+            <option value="atrasado">Atrasado</option>
+            <option value="bloqueado">Bloqueado</option>
+            <option value="concluido">Concluído</option>
+            <option value="recorrente">Recorrente</option>
+          </select>
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-prioridade">Prioridade</label>
+          <select id="rd-f-prioridade">
+            <option value="alta">Alta</option>
+            <option value="media" selected>Média</option>
+            <option value="baixa">Baixa</option>
+          </select>
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-previsao">Previsão de conclusão</label>
+          <input type="date" id="rd-f-previsao">
+        </div>
+        <div class="rd-form-field">
+          <label for="rd-f-efetiva">Data efetiva de conclusão</label>
+          <input type="date" id="rd-f-efetiva">
+        </div>
+      </div>
+      <div class="rd-input-row">
+        <span class="rd-hint" id="rd-hint">pronto</span>
+        <button class="rd-btn" id="rd-add-btn">Adicionar ao radar</button>
+      </div>
+      </div>
+    </div>
+
+    <div class="rd-search-bar">
+      <svg class="rd-search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input type="text" id="rd-search" placeholder="Buscar por título, responsável ou descrição...">
+    </div>
+
+    <div class="rd-columns">
+      <div class="rd-col">
+        <div class="rd-col-header">
+          <span class="rd-col-tag projeto">Projeto</span>
+          <h2>Projetos</h2>
+          <span class="rd-col-count" id="rd-count-projeto">0</span>
+        </div>
+        <div id="rd-list-projeto"></div>
+      </div>
+      <div class="rd-col">
+        <div class="rd-col-header">
+          <span class="rd-col-tag atividade">Rotina</span>
+          <h2>Atividades do dia a dia</h2>
+          <span class="rd-col-count" id="rd-count-atividade">0</span>
+        </div>
+        <div id="rd-list-atividade"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rd-panel" id="rd-panel-time">
+    <div class="rd-team-wrap">
+      <div class="rd-team-add-bar">
+        <input type="text" id="rd-team-new-name" placeholder="Nome do analista (ex: Mariana)">
+        <button class="rd-btn small" id="rd-team-add-btn">+ Adicionar analista</button>
+      </div>
+      <div class="rd-team-grid" id="rd-team-grid"></div>
+    </div>
+  </div>
+
+  <div class="rd-panel" id="rd-panel-graficos">
+    <div class="rd-charts-grid">
+      <div class="rd-chart-card">
+        <p class="rd-chart-title">Distribuição geral</p>
+        <div class="rd-donut-wrap">
+          <div class="rd-donut" id="rd-donut">
+            <div class="rd-donut-total">
+              <span class="num" id="rd-donut-total-num">0</span>
+              <span class="lbl">itens</span>
+            </div>
+          </div>
+          <div class="rd-legend" id="rd-donut-legend"></div>
+        </div>
+      </div>
+      <div class="rd-chart-card">
+        <p class="rd-bar-section-title">Projetos por status</p>
+        <div id="rd-bars-projeto"></div>
+        <div style="height: 18px"></div>
+        <p class="rd-bar-section-title">Atividades por status</p>
+        <div id="rd-bars-atividade"></div>
+      </div>
+    </div>
+
+    <div class="rd-charts-grid" style="margin-top: 20px;">
+      <div class="rd-chart-card">
+        <p class="rd-chart-title">Por prioridade</p>
+        <div class="rd-donut-wrap">
+          <div class="rd-donut" id="rd-donut-priority">
+            <div class="rd-donut-total">
+              <span class="num" id="rd-donut-priority-total">0</span>
+              <span class="lbl">itens</span>
+            </div>
+          </div>
+          <div class="rd-legend" id="rd-donut-priority-legend"></div>
+        </div>
+      </div>
+      <div class="rd-chart-card">
+        <p class="rd-bar-section-title">Demandas por responsável</p>
+        <div id="rd-bars-responsavel"></div>
+      </div>
+    </div>
+
+    <div class="rd-chart-card" style="margin: 20px 24px 0;">
+      <p class="rd-chart-title">Prazos — previsão x conclusão efetiva</p>
+      <div id="rd-prazos-list"></div>
+    </div>
+  </div>
+
+  <div class="rd-panel" id="rd-panel-exportar">
+    <div class="rd-export-wrap">
+      <div class="rd-export-card">
+        <div class="rd-export-header">
+          <p>Copie tudo abaixo e me envie no chat se precisar que eu ajuste, adicione ou reorganize algo no quadro.</p>
+          <div>
+            <button class="rd-btn" id="rd-copy-btn">Copiar tudo</button>
+            <span class="rd-copy-feedback" id="rd-copy-feedback"></span>
+          </div>
+        </div>
+        <textarea id="rd-export-text" readonly></textarea>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SHARED = true; // kept for reference; localStorage below is per-browser, not truly shared
+
+  // Temporary shim: localStore only exists inside claude.ai's artifact runtime.
+  // Outside it (e.g. hosted on SharePoint), we fall back to the browser's own
+  // localStorage so the board still works — but note this means each person's
+  // data stays on their own computer/browser, it isn't synced across the team.
+  const localStore = {
+    async get(key) {
+      const raw = localStorage.getItem(key);
+      if (raw === null) throw new Error('not found');
+      return { key, value: raw };
+    },
+    async set(key, value) {
+      localStorage.setItem(key, value);
+      return { key, value };
+    }
+  };
+
+  // ============ BOARD (Quadro) ============
+  const SEED_VERSION = 5;
+  const STORAGE_KEY = 'radar-demandas-data';
+  const VERSION_KEY = 'radar-demandas-version';
+
+  const STATUS_LABELS = {
+    em_andamento: 'em andamento',
+    atrasado: 'atrasado',
+    bloqueado: 'bloqueado',
+    concluido: 'concluído',
+    recorrente: 'recorrente'
+  };
+
+  const STATUS_COLORS = {
+    em_andamento: '#2E7BAE',
+    atrasado: '#C9822A',
+    bloqueado: '#C24D3E',
+    concluido: '#1F9D74',
+    recorrente: '#7A6BAE'
+  };
+
+  const PRIORITY_LABELS = { alta: 'alta', media: 'média', baixa: 'baixa' };
+  const PRIORITY_RANK = { alta: 0, media: 1, baixa: 2 };
+  const PRIORITY_COLORS = { alta: '#C24D3E', media: '#C9822A', baixa: '#2E7BAE' };
+
+  const seedData = {
+    items: [
+      { id: 'p1', tipo: 'projeto', titulo: 'Negociação online (unidades digitais)', responsavel: 'Kelly', status: 'atrasado', prioridade: 'alta', descricao: 'Liberar negociação online para clientes das unidades digitais — atrasado desde a implementação em dezembro.', observacao: '' },
+      { id: 'p2', tipo: 'projeto', titulo: 'Cobrança de fiadores', responsavel: 'Diego', status: 'em_andamento', prioridade: 'media', descricao: 'Revisão do cadastro e cobrança de fiadores, incluindo negativação e régua de cobrança específica.', observacao: '' },
+      { id: 'p3', tipo: 'projeto', titulo: 'Integração de novas unidades (Educon)', responsavel: 'Time de cobrança', status: 'em_andamento', prioridade: 'media', descricao: 'Garantir que novas unidades entrem automaticamente no escopo de expansão.', observacao: '' },
+      { id: 'p4', tipo: 'projeto', titulo: 'Cobrança judicializada', responsavel: 'Diego', status: 'em_andamento', prioridade: 'alta', descricao: 'Revisão do fluxo, documentação e definição de responsabilidade (unidades x CSA) para evitar lançamentos indevidos.', observacao: '' },
+      { id: 'p5', tipo: 'projeto', titulo: 'Integração Elaw x RM', responsavel: 'Diego', status: 'atrasado', prioridade: 'alta', descricao: 'Comunicação automática entre sistemas para marcar processos judiciais e cessar cobranças.', observacao: '' },
+      { id: 'p6', tipo: 'projeto', titulo: 'Validação da base do Easy (financiamento próprio)', responsavel: 'Diego / Lucas, Gabi, Rafa', status: 'em_andamento', prioridade: 'media', descricao: 'Confrontar dados da base para garantir que não há lançamentos desconsiderados.', observacao: '' },
+      { id: 'p7', tipo: 'projeto', titulo: 'Ajuste de API — negativação indevida de calouros', responsavel: 'Diego', status: 'bloqueado', prioridade: 'alta', descricao: 'Aguardando reunião com Fuzato para priorizar ajuste simples na API e evitar negativação de boletos de matrícula.', observacao: '' },
+      { id: 'p8', tipo: 'projeto', titulo: 'Isenção de débitos (alunos formados/evadidos)', responsavel: 'Diego', status: 'em_andamento', prioridade: 'media', descricao: 'Centralizar geração de acordos de isenção; unidade só consulta em casos específicos.', observacao: '' },
+      { id: 'p9', tipo: 'projeto', titulo: 'Revisão de débitos pós-integração Unidom', responsavel: 'Diego', status: 'em_andamento', prioridade: 'media', descricao: 'Investigar se a negativação indevida de alunos migrados foi erro de rotina ou de integração.', observacao: '' },
+
+      { id: 'a1', tipo: 'atividade', titulo: 'Consolidar demandas pendentes em planilha', responsavel: 'Kelly', status: 'em_andamento', prioridade: 'media', descricao: 'Reunir todas as demandas em uma única planilha de controle, verificando status de cada uma.', observacao: '' },
+      { id: 'a2', tipo: 'atividade', titulo: 'Transferência de chamados da Mariana', responsavel: 'Kelly', status: 'em_andamento', prioridade: 'alta', descricao: 'Validar se todos os chamados pendentes em nome da Mariana foram transferidos para Kelly.', observacao: '' },
+      { id: 'a3', tipo: 'atividade', titulo: 'Retomar backlog de melhorias', responsavel: 'Kelly', status: 'em_andamento', prioridade: 'baixa', descricao: 'Verificar status dos chamados abertos e consolidar informações para acompanhamento.', observacao: '' },
+      { id: 'a4', tipo: 'atividade', titulo: 'Validar status de chamados (TI x Cleston)', responsavel: 'Kelly', status: 'em_andamento', prioridade: 'baixa', descricao: 'Confrontar listas para garantir que não haja demandas esquecidas.', observacao: '' },
+      { id: 'a5', tipo: 'atividade', titulo: 'Inclusão de novos documentos no Easy', responsavel: 'Kelly', status: 'recorrente', prioridade: 'baixa', descricao: 'Toda vez que um novo documento de financiamento próprio é criado, solicitar inclusão no Easy.', observacao: '' },
+      { id: 'a6', tipo: 'atividade', titulo: 'Abertura de chamados para cancelar débitos antigos', responsavel: 'Unidades / Kelly', status: 'recorrente', prioridade: 'media', descricao: 'Evitar a solução temporária de "flegar" novamente; garantir correção definitiva dos registros.', observacao: '' },
+      { id: 'a7', tipo: 'atividade', titulo: 'testttt', responsavel: 'teste', status: 'em_andamento', prioridade: 'media', descricao: 'Teste', observacao: '' }
+    ]
+  };
+
+  let state = { items: [] };
+
+  const listEl = { projeto: document.getElementById('rd-list-projeto'), atividade: document.getElementById('rd-list-atividade') };
+  const countEl = { projeto: document.getElementById('rd-count-projeto'), atividade: document.getElementById('rd-count-atividade') };
+  const hintEl = document.getElementById('rd-hint');
+  const btnEl = document.getElementById('rd-add-btn');
+
+  // ============ TEAM (Time) ============
+  const TEAM_SEED_VERSION = 1;
+  const TEAM_STORAGE_KEY = 'radar-team-data';
+  const TEAM_VERSION_KEY = 'radar-team-version';
+  const TEAM_COLORS = ['#E4007C', '#C9A227', '#2E7BAE', '#1F9D74', '#7A6BAE', '#C24D3E', '#C9822A'];
+
+  const teamSeed = {
+    analistas: [
+      { id: 'an1', nome: 'Rafa' },
+      { id: 'an2', nome: 'Gabi' },
+      { id: 'an3', nome: 'Martti' },
+      { id: 'an4', nome: 'Lucas' }
+    ],
+    demandas: []
+  };
+
+  let teamState = { analistas: [], demandas: [] };
+  const teamGridEl = document.getElementById('rd-team-grid');
+
+  function initials(name) {
+    return name.trim().split(/\s+/).slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
+  }
+
+  function colorFor(idx) {
+    return TEAM_COLORS[idx % TEAM_COLORS.length];
+  }
+
+  function renderTeam() {
+    teamGridEl.innerHTML = '';
+    teamState.analistas.forEach((analista, idx) => {
+      teamGridEl.appendChild(buildTeamColumn(analista, idx));
+    });
+  }
+
+  function buildTeamColumn(analista, idx) {
+    const col = document.createElement('div');
+    col.className = 'rd-team-col';
+
+    const header = document.createElement('div');
+    header.className = 'rd-team-col-header';
+
+    const avatar = document.createElement('div');
+    avatar.className = 'rd-team-avatar';
+    avatar.style.background = colorFor(idx);
+    avatar.textContent = initials(analista.nome) || '?';
+
+    const nameInput = document.createElement('input');
+    nameInput.className = 'rd-team-name-input';
+    nameInput.type = 'text';
+    nameInput.value = analista.nome;
+    nameInput.addEventListener('change', (e) => {
+      analista.nome = e.target.value.trim() || analista.nome;
+      e.target.value = analista.nome;
+      avatar.textContent = initials(analista.nome) || '?';
+      saveTeamState();
+    });
+
+    const demandCount = teamState.demandas.filter(d => d.analistaId === analista.id).length;
+    const countBadge = document.createElement('span');
+    countBadge.className = 'rd-team-count';
+    countBadge.textContent = demandCount;
+
+    const delColBtn = document.createElement('button');
+    delColBtn.className = 'rd-team-del-col';
+    delColBtn.textContent = '×';
+    delColBtn.title = 'Remover analista';
+    delColBtn.onclick = () => {
+      teamState.analistas = teamState.analistas.filter(a => a.id !== analista.id);
+      teamState.demandas = teamState.demandas.filter(d => d.analistaId !== analista.id);
+      saveTeamState();
+      renderTeam();
+    };
+
+    header.appendChild(avatar);
+    header.appendChild(nameInput);
+    header.appendChild(countBadge);
+    header.appendChild(delColBtn);
+    col.appendChild(header);
+
+    const demandas = teamState.demandas.filter(d => d.analistaId === analista.id);
+    demandas.forEach(demanda => col.appendChild(buildTeamDemand(demanda)));
+
+    const addRow = document.createElement('div');
+    addRow.className = 'rd-team-add-demand';
+    const addInput = document.createElement('input');
+    addInput.type = 'text';
+    addInput.placeholder = 'Nova demanda...';
+    const addBtn = document.createElement('button');
+    addBtn.textContent = '+';
+    addBtn.title = 'Adicionar demanda';
+    const addHandler = () => {
+      const text = addInput.value.trim();
+      if (!text) return;
+      teamState.demandas.push({
+        id: 'demanda-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+        analistaId: analista.id,
+        titulo: text,
+        status: 'em_andamento'
+      });
+      addInput.value = '';
+      saveTeamState();
+      renderTeam();
+    };
+    addBtn.onclick = addHandler;
+    addInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') addHandler(); });
+    addRow.appendChild(addInput);
+    addRow.appendChild(addBtn);
+    col.appendChild(addRow);
+
+    return col;
+  }
+
+  function buildTeamDemand(demanda) {
+    const card = document.createElement('div');
+    card.className = 'rd-team-demand';
+    card.setAttribute('data-status', demanda.status);
+
+    const titleInput = document.createElement('input');
+    titleInput.className = 'rd-team-demand-title';
+    titleInput.type = 'text';
+    titleInput.value = demanda.titulo;
+    titleInput.addEventListener('change', (e) => {
+      demanda.titulo = e.target.value.trim() || demanda.titulo;
+      e.target.value = demanda.titulo;
+      saveTeamState();
+    });
+
+    const footer = document.createElement('div');
+    footer.className = 'rd-team-demand-footer';
+
+    const select = document.createElement('select');
+    select.className = 'rd-team-status-select';
+    Object.keys(STATUS_LABELS).forEach(key => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = STATUS_LABELS[key];
+      if (key === demanda.status) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.onchange = (e) => {
+      demanda.status = e.target.value;
+      card.setAttribute('data-status', demanda.status);
+      saveTeamState();
+    };
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'rd-team-del-demand';
+    delBtn.textContent = '×';
+    delBtn.onclick = () => {
+      teamState.demandas = teamState.demandas.filter(d => d.id !== demanda.id);
+      saveTeamState();
+      renderTeam();
+    };
+
+    footer.appendChild(select);
+    footer.appendChild(delBtn);
+
+    card.appendChild(titleInput);
+    card.appendChild(footer);
+    return card;
+  }
+
+  document.getElementById('rd-team-add-btn').addEventListener('click', () => {
+    const input = document.getElementById('rd-team-new-name');
+    const name = input.value.trim();
+    if (!name) return;
+    teamState.analistas.push({ id: 'an-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6), nome: name });
+    input.value = '';
+    saveTeamState();
+    renderTeam();
+  });
+  document.getElementById('rd-team-new-name').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') document.getElementById('rd-team-add-btn').click();
+  });
+
+  async function saveTeamState() {
+    try {
+      await localStore.set(TEAM_STORAGE_KEY, JSON.stringify(teamState), SHARED);
+    } catch (e) {
+      console.error('Erro ao salvar time', e);
+    }
+  }
+
+  async function loadTeamState() {
+    try {
+      const versionResult = await localStore.get(TEAM_VERSION_KEY, SHARED).catch(() => null);
+      const storedVersion = versionResult ? parseInt(versionResult.value, 10) : null;
+
+      if (storedVersion !== TEAM_SEED_VERSION) {
+        teamState = teamSeed;
+        await saveTeamState();
+        await localStore.set(TEAM_VERSION_KEY, String(TEAM_SEED_VERSION), SHARED);
+      } else {
+        const result = await localStore.get(TEAM_STORAGE_KEY, SHARED);
+        teamState = (result && result.value) ? JSON.parse(result.value) : teamSeed;
+      }
+    } catch (e) {
+      teamState = teamSeed;
+      await saveTeamState();
+      try { await localStore.set(TEAM_VERSION_KEY, String(TEAM_SEED_VERSION), SHARED); } catch (e2) {}
+    }
+    renderTeam();
+  }
+
+  // ============ TABS ============
+  document.querySelectorAll('.rd-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.rd-tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.rd-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('rd-panel-' + btn.dataset.tab).classList.add('active');
+      if (btn.dataset.tab === 'graficos') renderCharts();
+      if (btn.dataset.tab === 'exportar') renderExport();
+    });
+  });
+
+  document.getElementById('rd-minimize-btn').addEventListener('click', () => {
+    const card = document.getElementById('rd-input-card');
+    const btn = document.getElementById('rd-minimize-btn');
+    card.classList.toggle('collapsed');
+    const collapsed = card.classList.contains('collapsed');
+    btn.textContent = collapsed ? '+' : '−';
+    btn.title = collapsed ? 'Expandir' : 'Minimizar';
+  });
+
+  let searchTerm = '';
+  document.getElementById('rd-search').addEventListener('input', (e) => {
+    searchTerm = e.target.value.trim().toLowerCase();
+    render();
+  });
+
+  function render() {
+    ['projeto', 'atividade'].forEach(tipo => {
+      const items = state.items
+        .filter(i => i.tipo === tipo)
+        .filter(i => {
+          if (!searchTerm) return true;
+          const haystack = `${i.titulo} ${i.responsavel} ${i.descricao} ${i.observacao}`.toLowerCase();
+          return haystack.includes(searchTerm);
+        })
+        .slice()
+        .sort((a, b) => {
+          const rankA = PRIORITY_RANK[a.prioridade] !== undefined ? PRIORITY_RANK[a.prioridade] : 1;
+          const rankB = PRIORITY_RANK[b.prioridade] !== undefined ? PRIORITY_RANK[b.prioridade] : 1;
+          return rankA - rankB;
+        });
+      countEl[tipo].textContent = items.length;
+      listEl[tipo].innerHTML = '';
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'rd-empty';
+        empty.textContent = searchTerm
+          ? 'Nenhum resultado para essa busca.'
+          : (tipo === 'projeto' ? 'Nenhum projeto ainda.' : 'Nenhuma atividade ainda.');
+        listEl[tipo].appendChild(empty);
+        return;
+      }
+      items.forEach(item => listEl[tipo].appendChild(buildCard(item)));
+    });
+  }
+
+  function autoGrow(el) {
+    el.style.height = 'auto';
+    el.style.height = el.scrollHeight + 'px';
+  }
+
+  function buildCard(item) {
+    if (item.observacao === undefined) item.observacao = '';
+    if (item.prioridade === undefined || !PRIORITY_LABELS[item.prioridade]) item.prioridade = 'media';
+    if (item.previsao === undefined) item.previsao = '';
+    if (item.dataEfetiva === undefined) item.dataEfetiva = '';
+
+    const card = document.createElement('div');
+    card.className = 'rd-card ' + item.tipo;
+
+    const bar = document.createElement('div');
+    bar.className = 'rd-card-bar';
+    card.appendChild(bar);
+
+    const body = document.createElement('div');
+    body.className = 'rd-card-body';
+
+    const top = document.createElement('div');
+    top.className = 'rd-card-top';
+
+    const titleInput = document.createElement('input');
+    titleInput.className = 'rd-card-title-input';
+    titleInput.type = 'text';
+    titleInput.value = item.titulo;
+    titleInput.addEventListener('change', (e) => {
+      item.titulo = e.target.value.trim() || item.titulo;
+      e.target.value = item.titulo;
+      saveState();
+    });
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'rd-del';
+    delBtn.textContent = '×';
+    delBtn.title = 'Remover';
+    delBtn.onclick = () => removeItem(item.id);
+
+    top.appendChild(titleInput);
+    top.appendChild(delBtn);
+    body.appendChild(top);
+
+    const descInput = document.createElement('textarea');
+    descInput.className = 'rd-card-desc-input';
+    descInput.value = item.descricao;
+    descInput.rows = 2;
+    descInput.addEventListener('input', () => autoGrow(descInput));
+    descInput.addEventListener('change', (e) => {
+      item.descricao = e.target.value.trim();
+      saveState();
+    });
+    body.appendChild(descInput);
+    setTimeout(() => autoGrow(descInput), 0);
+
+    if (item.observacao) {
+      body.appendChild(buildObsField(item));
+    } else {
+      const toggle = document.createElement('button');
+      toggle.className = 'rd-obs-toggle';
+      toggle.textContent = '+ adicionar observação';
+      toggle.onclick = () => {
+        const field = buildObsField(item);
+        body.replaceChild(field, toggle);
+        field.querySelector('textarea').focus();
+      };
+      body.appendChild(toggle);
+    }
+
+    card.appendChild(body);
+
+    const pillRow = document.createElement('div');
+    pillRow.className = 'rd-pill-row';
+
+    const ownerPill = document.createElement('div');
+    ownerPill.className = 'rd-pill';
+    const ownerLabel = document.createElement('span');
+    ownerLabel.className = 'rd-pill-label';
+    ownerLabel.textContent = 'Responsável';
+    const ownerInput = document.createElement('input');
+    ownerInput.className = 'rd-owner-input';
+    ownerInput.type = 'text';
+    ownerInput.value = item.responsavel;
+    ownerInput.addEventListener('change', (e) => {
+      item.responsavel = e.target.value.trim() || 'A definir';
+      e.target.value = item.responsavel;
+      saveState();
+    });
+    ownerPill.appendChild(ownerLabel);
+    ownerPill.appendChild(ownerInput);
+
+    const statusPill = document.createElement('div');
+    statusPill.className = 'rd-pill status';
+    statusPill.setAttribute('data-status', item.status);
+    const statusLabel = document.createElement('span');
+    statusLabel.className = 'rd-pill-label';
+    statusLabel.textContent = 'Status';
+    const select = document.createElement('select');
+    select.className = 'rd-status-select';
+    Object.keys(STATUS_LABELS).forEach(key => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = STATUS_LABELS[key];
+      if (key === item.status) opt.selected = true;
+      select.appendChild(opt);
+    });
+    select.onchange = (e) => {
+      item.status = e.target.value;
+      statusPill.setAttribute('data-status', item.status);
+      saveState();
+    };
+    statusPill.appendChild(statusLabel);
+    statusPill.appendChild(select);
+
+    const priorityPill = document.createElement('div');
+    priorityPill.className = 'rd-pill priority';
+    priorityPill.setAttribute('data-priority', item.prioridade);
+    const priorityLabel = document.createElement('span');
+    priorityLabel.className = 'rd-pill-label';
+    priorityLabel.textContent = 'Prioridade';
+    const prioritySelect = document.createElement('select');
+    prioritySelect.className = 'rd-priority-select';
+    Object.keys(PRIORITY_LABELS).forEach(key => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = PRIORITY_LABELS[key];
+      if (key === item.prioridade) opt.selected = true;
+      prioritySelect.appendChild(opt);
+    });
+    prioritySelect.onchange = (e) => {
+      item.prioridade = e.target.value;
+      saveState();
+      render();
+    };
+    priorityPill.appendChild(priorityLabel);
+    priorityPill.appendChild(prioritySelect);
+
+    pillRow.appendChild(ownerPill);
+    pillRow.appendChild(priorityPill);
+    pillRow.appendChild(statusPill);
+    card.appendChild(pillRow);
+
+    const dateRow = document.createElement('div');
+    dateRow.className = 'rd-pill-row rd-date-row';
+
+    const previsaoPill = document.createElement('div');
+    previsaoPill.className = 'rd-pill';
+    const previsaoLabel = document.createElement('span');
+    previsaoLabel.className = 'rd-pill-label';
+    previsaoLabel.textContent = 'Previsão';
+    const previsaoInput = document.createElement('input');
+    previsaoInput.className = 'rd-date-input';
+    previsaoInput.type = 'date';
+    previsaoInput.value = item.previsao || '';
+    previsaoInput.addEventListener('change', (e) => {
+      item.previsao = e.target.value;
+      saveState();
+    });
+    previsaoPill.appendChild(previsaoLabel);
+    previsaoPill.appendChild(previsaoInput);
+
+    const efetivaPill = document.createElement('div');
+    efetivaPill.className = 'rd-pill';
+    const efetivaLabel = document.createElement('span');
+    efetivaLabel.className = 'rd-pill-label';
+    efetivaLabel.textContent = 'Conclusão efetiva';
+    const efetivaInput = document.createElement('input');
+    efetivaInput.className = 'rd-date-input';
+    efetivaInput.type = 'date';
+    efetivaInput.value = item.dataEfetiva || '';
+    efetivaInput.addEventListener('change', (e) => {
+      item.dataEfetiva = e.target.value;
+      saveState();
+    });
+    efetivaPill.appendChild(efetivaLabel);
+    efetivaPill.appendChild(efetivaInput);
+
+    dateRow.appendChild(previsaoPill);
+    dateRow.appendChild(efetivaPill);
+    card.appendChild(dateRow);
+    card.style.paddingBottom = '14px';
+
+    return card;
+  }
+
+  function buildObsField(item) {
+    const wrap = document.createElement('div');
+    wrap.className = 'rd-obs-wrap';
+    const label = document.createElement('span');
+    label.className = 'rd-obs-label';
+    label.textContent = 'Observação';
+    const textarea = document.createElement('textarea');
+    textarea.className = 'rd-obs-input';
+    textarea.value = item.observacao;
+    textarea.rows = 2;
+    textarea.placeholder = 'Alguma informação adicional sobre essa demanda...';
+    textarea.addEventListener('input', () => autoGrow(textarea));
+    textarea.addEventListener('change', (e) => {
+      item.observacao = e.target.value.trim();
+      saveState();
+    });
+    wrap.appendChild(label);
+    wrap.appendChild(textarea);
+    setTimeout(() => autoGrow(textarea), 0);
+    return wrap;
+  }
+
+  function removeItem(id) {
+    state.items = state.items.filter(i => i.id !== id);
+    saveState();
+    render();
+  }
+
+  async function saveState() {
+    try {
+      await localStore.set(STORAGE_KEY, JSON.stringify(state), SHARED);
+    } catch (e) {
+      console.error('Erro ao salvar', e);
+    }
+  }
+
+  async function loadState() {
+    try {
+      const versionResult = await localStore.get(VERSION_KEY, SHARED).catch(() => null);
+      const storedVersion = versionResult ? parseInt(versionResult.value, 10) : null;
+
+      if (storedVersion !== SEED_VERSION) {
+        state = seedData;
+        await saveState();
+        await localStore.set(VERSION_KEY, String(SEED_VERSION), SHARED);
+      } else {
+        const result = await localStore.get(STORAGE_KEY, SHARED);
+        state = (result && result.value) ? JSON.parse(result.value) : seedData;
+      }
+    } catch (e) {
+      state = seedData;
+      await saveState();
+      try { await localStore.set(VERSION_KEY, String(SEED_VERSION), SHARED); } catch (e2) {}
+    }
+    render();
+  }
+
+  function addManualItem() {
+    const tituloEl = document.getElementById('rd-f-titulo');
+    const objetivoEl = document.getElementById('rd-f-objetivo');
+    const responsavelEl = document.getElementById('rd-f-responsavel');
+    const tipoEl = document.getElementById('rd-f-tipo');
+    const statusEl = document.getElementById('rd-f-status');
+    const prioridadeEl = document.getElementById('rd-f-prioridade');
+    const previsaoEl = document.getElementById('rd-f-previsao');
+    const efetivaEl = document.getElementById('rd-f-efetiva');
+
+    const titulo = tituloEl.value.trim();
+    if (!titulo) {
+      hintEl.textContent = 'preencha ao menos o título';
+      setTimeout(() => { hintEl.textContent = 'pronto'; }, 2500);
+      tituloEl.focus();
+      return;
+    }
+
+    state.items.push({
+      id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+      tipo: tipoEl.value === 'projeto' ? 'projeto' : 'atividade',
+      titulo: titulo,
+      responsavel: responsavelEl.value.trim() || 'A definir',
+      status: STATUS_LABELS[statusEl.value] ? statusEl.value : 'em_andamento',
+      prioridade: PRIORITY_LABELS[prioridadeEl.value] ? prioridadeEl.value : 'media',
+      descricao: objetivoEl.value.trim(),
+      observacao: '',
+      previsao: previsaoEl.value || '',
+      dataEfetiva: efetivaEl.value || ''
+    });
+
+    saveState();
+    render();
+
+    tituloEl.value = '';
+    objetivoEl.value = '';
+    responsavelEl.value = '';
+    tipoEl.value = 'projeto';
+    statusEl.value = 'em_andamento';
+    prioridadeEl.value = 'media';
+    previsaoEl.value = '';
+    efetivaEl.value = '';
+
+    hintEl.textContent = 'adicionado';
+    setTimeout(() => { hintEl.textContent = 'pronto'; }, 2500);
+  }
+
+  btnEl.addEventListener('click', addManualItem);
+
+  // ============ CHARTS ============
+  function renderCharts() {
+    const statusOrder = ['em_andamento', 'atrasado', 'bloqueado', 'concluido', 'recorrente'];
+
+    const totalCounts = {};
+    statusOrder.forEach(s => totalCounts[s] = 0);
+    state.items.forEach(i => { totalCounts[i.status] = (totalCounts[i.status] || 0) + 1; });
+    const total = state.items.length;
+
+    document.getElementById('rd-donut-total-num').textContent = total;
+
+    let gradientParts = [];
+    let cumulative = 0;
+    statusOrder.forEach(s => {
+      const count = totalCounts[s];
+      if (count === 0) return;
+      const pct = total === 0 ? 0 : (count / total) * 100;
+      const start = cumulative;
+      const end = cumulative + pct;
+      gradientParts.push(`${STATUS_COLORS[s]} ${start}% ${end}%`);
+      cumulative = end;
+    });
+    const donutEl = document.getElementById('rd-donut');
+    donutEl.style.background = total === 0 ? '#F0DCE6' : `conic-gradient(${gradientParts.join(', ')})`;
+
+    const legendEl = document.getElementById('rd-donut-legend');
+    legendEl.innerHTML = '';
+    statusOrder.forEach(s => {
+      if (totalCounts[s] === 0) return;
+      const item = document.createElement('div');
+      item.className = 'rd-legend-item';
+      item.innerHTML = `<span class="rd-legend-dot" style="background:${STATUS_COLORS[s]}"></span><span>${STATUS_LABELS[s]}</span><b>${totalCounts[s]}</b>`;
+      legendEl.appendChild(item);
+    });
+
+    renderBarGroup('rd-bars-projeto', 'projeto', statusOrder);
+    renderBarGroup('rd-bars-atividade', 'atividade', statusOrder);
+    renderPriorityChart();
+    renderResponsavelChart();
+    renderPrazos();
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '—';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  }
+
+  function renderPrazos() {
+    const container = document.getElementById('rd-prazos-list');
+    container.innerHTML = '';
+    const todayStr = new Date().toISOString().slice(0, 10);
+
+    const withDate = state.items.filter(i => i.previsao).slice().sort((a, b) => a.previsao.localeCompare(b.previsao));
+    const withoutDate = state.items.filter(i => !i.previsao);
+    const ordered = withDate.concat(withoutDate);
+
+    if (ordered.length === 0) {
+      container.innerHTML = '<div class="rd-empty">Nenhuma demanda cadastrada ainda.</div>';
+      return;
+    }
+
+    ordered.forEach(item => {
+      let badgeText, badgeColor;
+      if (item.dataEfetiva) {
+        if (!item.previsao) {
+          badgeText = 'concluído'; badgeColor = '#1F9D74';
+        } else if (item.dataEfetiva <= item.previsao) {
+          badgeText = 'concluído no prazo'; badgeColor = '#1F9D74';
+        } else {
+          badgeText = 'concluído com atraso'; badgeColor = '#C24D3E';
+        }
+      } else if (item.previsao) {
+        badgeText = item.previsao < todayStr ? 'previsão vencida' : 'no prazo';
+        badgeColor = item.previsao < todayStr ? '#C9822A' : '#2E7BAE';
+      } else {
+        badgeText = 'sem previsão'; badgeColor = '#8C7480';
+      }
+
+      const row = document.createElement('div');
+      row.className = 'rd-prazo-row';
+      row.innerHTML = `
+        <span class="rd-prazo-tipo-dot" style="background:${item.tipo === 'projeto' ? 'var(--pink)' : 'var(--gold)'}"></span>
+        <span class="rd-prazo-title">${item.titulo}</span>
+        <span class="rd-prazo-dates">Previsão: ${formatDate(item.previsao)} &nbsp;→&nbsp; Efetiva: ${formatDate(item.dataEfetiva)}</span>
+        <span class="rd-prazo-badge" style="background:${badgeColor}22; color:${badgeColor}">${badgeText}</span>
+      `;
+      container.appendChild(row);
+    });
+  }
+
+  function renderPriorityChart() {
+    const priorityOrder = ['alta', 'media', 'baixa'];
+    const counts = { alta: 0, media: 0, baixa: 0 };
+    state.items.forEach(i => {
+      const p = PRIORITY_LABELS[i.prioridade] ? i.prioridade : 'media';
+      counts[p] = (counts[p] || 0) + 1;
+    });
+    const total = state.items.length;
+
+    document.getElementById('rd-donut-priority-total').textContent = total;
+
+    let gradientParts = [];
+    let cumulative = 0;
+    priorityOrder.forEach(p => {
+      const count = counts[p];
+      if (count === 0) return;
+      const pct = total === 0 ? 0 : (count / total) * 100;
+      const start = cumulative;
+      const end = cumulative + pct;
+      gradientParts.push(`${PRIORITY_COLORS[p]} ${start}% ${end}%`);
+      cumulative = end;
+    });
+    const donutEl = document.getElementById('rd-donut-priority');
+    donutEl.style.background = total === 0 ? '#F0DCE6' : `conic-gradient(${gradientParts.join(', ')})`;
+
+    const legendEl = document.getElementById('rd-donut-priority-legend');
+    legendEl.innerHTML = '';
+    priorityOrder.forEach(p => {
+      if (counts[p] === 0) return;
+      const item = document.createElement('div');
+      item.className = 'rd-legend-item';
+      item.innerHTML = `<span class="rd-legend-dot" style="background:${PRIORITY_COLORS[p]}"></span><span>${PRIORITY_LABELS[p]}</span><b>${counts[p]}</b>`;
+      legendEl.appendChild(item);
+    });
+  }
+
+  function renderResponsavelChart() {
+    const container = document.getElementById('rd-bars-responsavel');
+    container.innerHTML = '';
+
+    const counts = {};
+    state.items.forEach(i => {
+      const nome = (i.responsavel || 'A definir').trim() || 'A definir';
+      counts[nome] = (counts[nome] || 0) + 1;
+    });
+
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+
+    if (entries.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'rd-empty';
+      empty.textContent = 'Sem dados ainda.';
+      container.appendChild(empty);
+      return;
+    }
+
+    const max = Math.max(1, ...entries.map(e => e[1]));
+    const barColors = ['#E4007C', '#C9A227', '#2E7BAE', '#1F9D74', '#7A6BAE', '#C24D3E', '#C9822A'];
+
+    entries.forEach(([nome, count], idx) => {
+      const group = document.createElement('div');
+      group.className = 'rd-bar-group';
+      const pct = (count / max) * 100;
+      const color = barColors[idx % barColors.length];
+      group.innerHTML = `
+        <div class="rd-bar-label">
+          <span class="name">${nome}</span>
+          <span class="count">${count}</span>
+        </div>
+        <div class="rd-bar-track">
+          <div class="rd-bar-fill" style="width:${pct}%; background:${color}"></div>
+        </div>
+      `;
+      container.appendChild(group);
+    });
+  }
+
+  function renderBarGroup(containerId, tipo, statusOrder) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    const items = state.items.filter(i => i.tipo === tipo);
+    const counts = {};
+    statusOrder.forEach(s => counts[s] = 0);
+    items.forEach(i => counts[i.status] = (counts[i.status] || 0) + 1);
+    const max = Math.max(1, ...statusOrder.map(s => counts[s]));
+
+    if (items.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'rd-empty';
+      empty.textContent = 'Sem dados ainda.';
+      container.appendChild(empty);
+      return;
+    }
+
+    statusOrder.forEach(s => {
+      if (counts[s] === 0) return;
+      const group = document.createElement('div');
+      group.className = 'rd-bar-group';
+      const pct = (counts[s] / max) * 100;
+      group.innerHTML = `
+        <div class="rd-bar-label">
+          <span class="name">${STATUS_LABELS[s]}</span>
+          <span class="count">${counts[s]}</span>
+        </div>
+        <div class="rd-bar-track">
+          <div class="rd-bar-fill" style="width:${pct}%; background:${STATUS_COLORS[s]}"></div>
+        </div>
+      `;
+      container.appendChild(group);
+    });
+  }
+
+  // ============ EXPORT ============
+  function renderExport() {
+    const lines = [];
+    lines.push('RADAR DE DEMANDAS — Sustentação Financeira (Afya Educação Médica)');
+    lines.push('Gerado para envio ao Claude para ajustes.');
+    lines.push('');
+
+    ['projeto', 'atividade'].forEach(tipo => {
+      const items = state.items.filter(i => i.tipo === tipo);
+      lines.push(tipo === 'projeto' ? '=== PROJETOS ===' : '=== ATIVIDADES DO DIA A DIA ===');
+      if (items.length === 0) {
+        lines.push('(nenhum item)');
+      } else {
+        items.forEach((item, idx) => {
+          lines.push(`${idx + 1}. [${STATUS_LABELS[item.status]}] (prioridade ${PRIORITY_LABELS[item.prioridade] || 'média'}) ${item.titulo} — Responsável: ${item.responsavel}`);
+          lines.push(`   Descrição: ${item.descricao}`);
+          lines.push(`   Previsão: ${item.previsao || '—'} | Conclusão efetiva: ${item.dataEfetiva || '—'}`);
+          if (item.observacao) {
+            lines.push(`   Observação: ${item.observacao}`);
+          }
+        });
+      }
+      lines.push('');
+    });
+
+    lines.push('=== TIME (por analista) ===');
+    if (teamState.analistas.length === 0) {
+      lines.push('(nenhum analista cadastrado)');
+    } else {
+      teamState.analistas.forEach(analista => {
+        const demandas = teamState.demandas.filter(d => d.analistaId === analista.id);
+        lines.push(`${analista.nome}:`);
+        if (demandas.length === 0) {
+          lines.push('   (sem demandas)');
+        } else {
+          demandas.forEach(d => {
+            lines.push(`   - [${STATUS_LABELS[d.status]}] ${d.titulo}`);
+          });
+        }
+      });
+    }
+
+    document.getElementById('rd-export-text').value = lines.join('\n');
+  }
+
+  document.getElementById('rd-copy-btn').addEventListener('click', async () => {
+    const textarea = document.getElementById('rd-export-text');
+    const feedback = document.getElementById('rd-copy-feedback');
+    try {
+      await navigator.clipboard.writeText(textarea.value);
+      feedback.textContent = 'copiado!';
+    } catch (e) {
+      textarea.focus();
+      textarea.select();
+      feedback.textContent = 'selecionado — use Ctrl+C';
+    }
+    setTimeout(() => { feedback.textContent = ''; }, 3000);
+  });
+
+  loadState();
+  loadTeamState();
+})();
+</script>
